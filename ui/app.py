@@ -574,22 +574,27 @@ else:
     st.info(config.t(lang, "not_found"))
     
     # Precedents & timeline
-    st.markdown(f"### {config.t(lang, 'precedents_header')}")
-    if bundle.precedent_timeline:
-        cols = (
-            "citation",
-            "city",
-            "court",
-            "date_filed",
-            "date_decided",
-            "duration_months",
-            "judge_or_bench",
-            "judge_decision",
-            "outcome",
-        )
-        prec_rows = [
-            {**{c: p.get(c) for c in cols}, "Synthetic": bool(p.get("is_synthetic"))}
-            for p in bundle.precedent_timeline
+st.markdown(f"### {config.t(lang, 'precedents_header')}")
+precedent_timeline = (
+    getattr(bundle, "precedent_timeline", None)
+    if "bundle" in locals() or "bundle" in globals()
+    else None
+)
+if precedent_timeline:
+    cols = (
+        "citation",
+        "city",
+        "court",
+        "date_filed",
+        "date_decided",
+        "duration_months",
+        "judge_or_bench",
+        "judge_decision",
+        "outcome",
+    )
+    prec_rows = [
+        {**{c: p.get(c) for c in cols}, "Synthetic": bool(p.get("is_synthetic"))}
+        for p in precedent_timeline
         ]
         _render_table(prec_rows)
 
