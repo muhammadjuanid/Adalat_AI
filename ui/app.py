@@ -595,17 +595,18 @@ if precedent_timeline:
     prec_rows = [
         {**{c: p.get(c) for c in cols}, "Synthetic": bool(p.get("is_synthetic"))}
         for p in precedent_timeline
-        ]
-        _render_table(prec_rows)
-
-        st.markdown(f"### {config.t(lang, 'timeline_header')}")
-        dated = [
-            p
-            for p in bundle.precedent_timeline
-            if p.get("date_filed") and p.get("date_decided")
-        ]
-        if dated:
-            fig_tl = go.Figure()
+    ]
+    _render_table(prec_rows)
+else:
+        st.info(config.t(lang, "not_found"))
+    st.markdown(f"### {config.t(lang, 'timeline_header')}")
+    dated = [
+        p
+        for p in (precedent_timeline or [])
+        if p.get("date_filed") and p.get("date_decided")
+    ]
+    if dated:
+        fig_tl = go.Figure()
             outcome_colors = {"Won": "#0B6E4F", "Lost/Dismissed": "#DC2626", "Undetermined": "#64748B"}
             for p in dated:
                 col = outcome_colors.get(p.get("outcome", "Undetermined"), "#64748B")
