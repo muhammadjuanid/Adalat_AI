@@ -528,18 +528,45 @@ def _render_analysis_stage(lang: str, ready_info: dict) -> None:
     # Matched statutes
     st.markdown(f"### {config.t(lang, 'statutes_header')}")
     if bundle.matched_statutes:
-        statute_rows = [
-            {
-                "title_or_citation": s.get("title_or_citation"),
-                "relevance_note": s.get("relevance_note"),
-                "score": s.get("score"),
-            }
-            for s in bundle.matched_statutes
-        ]
-        _render_table(statute_rows)
-    else:
-        st.info(config.t(lang, "not_found"))
+    statute_rows = [
+        {
+            "title_or_citation": s.get("title_or_citation"),
+            "relevance_note": s.get("relevance_note"),
+            "score": s.get("score"),
+        }
+        for s in bundle.matched_statutes
+    ]
 
+    non_applicable_phrases = (
+        "does not apply",
+        "generally not applicable",
+        "not applicable",
+    )
+    filtered_rows = [
+        r
+        for r in statute_rows
+        if not any(
+            phrase in str(r.get("relevance_note") or "").lower()
+            for phrase in non_applicable_phrases
+        )
+    ]
+
+    show_all_statutes = st.checkbox(
+        "Show non-applicable statutes",
+        value=False,
+        key="show_non_applicable_statutes",
+    )
+
+    rows_to_render = statute_rows if show_all_statutes else filtered_rows
+    if rows_to_render:
+        _render_table(rows_to_render)
+    else:
+        st.info(
+            "No directly applicable statutes matched; toggle above to view all."
+        )
+else:
+    st.info(config.t(lang, "not_found"))
+    
     # Precedents & timeline
     st.markdown(f"### {config.t(lang, 'precedents_header')}")
     if bundle.precedent_timeline:
