@@ -528,14 +528,19 @@ def _render_analysis_stage(lang: str, ready_info: dict) -> None:
 # Matched statutes
 lang = st.session_state.get("lang", "en")
 st.markdown(f"### {config.t(lang, 'statutes_header')}")
-if bundle.matched_statutes:
+matched_statutes = (
+    getattr(bundle, "matched_statutes", None)
+    if "bundle" in locals() or "bundle" in globals()
+    else None
+)
+if matched_statutes:    
     statute_rows = [
         {
             "title_or_citation": s.get("title_or_citation"),
             "relevance_note": s.get("relevance_note"),
             "score": s.get("score"),
         }
-        for s in bundle.matched_statutes
+        for s in matched_statutes
     ]
 
     non_applicable_phrases = (
