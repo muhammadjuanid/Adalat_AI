@@ -525,7 +525,8 @@ def _render_analysis_stage(lang: str, ready_info: dict) -> None:
         for item in pred.what_if_improvements:
             st.write(f"- {item}")
 
-   # Matched statutes
+# Matched statutes
+lang = st.session_state.get("lang", "en")
 st.markdown(f"### {config.t(lang, 'statutes_header')}")
 if bundle.matched_statutes:
     statute_rows = [
