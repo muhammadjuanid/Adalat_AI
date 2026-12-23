@@ -573,7 +573,7 @@ if matched_statutes:
 else:
     st.info(config.t(lang, "not_found"))
     
-    # Precedents & timeline
+# Precedents & timeline
 st.markdown(f"### {config.t(lang, 'precedents_header')}")
 precedent_timeline = (
     getattr(bundle, "precedent_timeline", None)
@@ -598,15 +598,15 @@ if precedent_timeline:
     ]
     _render_table(prec_rows)
 else:
-        st.info(config.t(lang, "not_found"))
-        st.markdown(f"### {config.t(lang, 'timeline_header')}")
-    dated = [
-        p
-        for p in (precedent_timeline or [])
-        if p.get("date_filed") and p.get("date_decided")
-    ]
-    if dated:
-        fig_tl = go.Figure()
+    st.info(config.t(lang, "not_found"))
+
+st.markdown(f"### {config.t(lang, 'timeline_header')}")
+dated = [
+    p
+    for p in (precedent_timeline or [])
+    if p.get("date_filed") and p.get("date_decided")
+]
+if dated:        fig_tl = go.Figure()
             outcome_colors = {"Won": "#0B6E4F", "Lost/Dismissed": "#DC2626", "Undetermined": "#64748B"}
             for p in dated:
                 col = outcome_colors.get(p.get("outcome", "Undetermined"), "#64748B")
