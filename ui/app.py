@@ -151,7 +151,7 @@ def _reset_session() -> None:
     ):
         default = _STATE_DEFAULTS[k]
         st.session_state[k] = set() if isinstance(default, set) else (list(default) if isinstance(default, list) else default)
-    st.session_state["lang"] = lang
+    #st.session_state["lang"] = lang
 
 
 @st.cache_resource
