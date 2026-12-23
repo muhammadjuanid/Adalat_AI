@@ -599,7 +599,7 @@ if precedent_timeline:
     _render_table(prec_rows)
 else:
         st.info(config.t(lang, "not_found"))
-    st.markdown(f"### {config.t(lang, 'timeline_header')}")
+        st.markdown(f"### {config.t(lang, 'timeline_header')}")
     dated = [
         p
         for p in (precedent_timeline or [])
