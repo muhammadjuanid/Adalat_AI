@@ -158,8 +158,9 @@ def _reset_session() -> None:
 def _ready() -> dict:
     return ensure_ready()
 
-
-st.markdown(
+def _inject_rtl_if_urdu(lang: str) -> None:
+    if lang == "UR":
+    st.markdown(
             """
             <style>
             @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap');
