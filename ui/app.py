@@ -160,31 +160,31 @@ def _ready() -> dict:
 
 def _inject_rtl_if_urdu(lang: str) -> None:
     if lang == "UR":
-    st.markdown(
-            """
-            <style>
-            @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap');
-            [data-testid="stAppViewContainer"] .main .block-container {
-                direction: rtl;
-                text-align: right;
-                font-family: 'Noto Nastaliq Urdu', serif;
-            }
-            [data-testid="stAppViewContainer"] .main .block-container :is(h1, h2, h3, p, label, .stMarkdown) {
-                line-height: 1.85;
-            }
-            [data-testid="stSidebar"] {
-                direction: ltr;
-                text-align: left;
-            }
-            [data-testid="stAppViewContainer"] :is(textarea, input, button, [data-testid="stFileUploaderDropzone"], [data-testid="stDataFrame"]) {
-                direction: ltr;
-                text-align: left;
-                font-family: system-ui, -apple-system, sans-serif;
-            }
-            </style>
-            """,
-            unsafe_allow_html=True,
-        )
+        st.markdown(
+                """
+                <style>
+                @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap');
+                [data-testid="stAppViewContainer"] .main .block-container {
+                    direction: rtl;
+                    text-align: right;
+                    font-family: 'Noto Nastaliq Urdu', serif;
+                }
+                [data-testid="stAppViewContainer"] .main .block-container :is(h1, h2, h3, p, label, .stMarkdown) {
+                    line-height: 1.85;
+                }
+                [data-testid="stSidebar"] {
+                    direction: ltr;
+                    text-align: left;
+                }
+                [data-testid="stAppViewContainer"] :is(textarea, input, button, [data-testid="stFileUploaderDropzone"], [data-testid="stDataFrame"]) {
+                    direction: ltr;
+                    text-align: left;
+                    font-family: system-ui, -apple-system, sans-serif;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
 
 def _render_table(rows: list[dict]) -> None:
     """Render tabular records via st.dataframe, falling back to Markdown table if pandas DLL is unavailable."""
