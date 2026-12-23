@@ -208,7 +208,7 @@ def _render_live_analytics(lang: str) -> None:
     k2.metric(config.t(lang, "kpi_judgments"), totals["judgments"])
     k3.metric(config.t(lang, "kpi_statutes"), totals["statutes"])
     k4.metric(config.t(lang, "kpi_win_rate"), f"{totals['win_rate_pct']}%")
-    k5.metric(config.t(lang, "kpi_avg_months"), f"{totals['avg_months']}")
+    k5.metric("Avg. duration (mo)", f"{totals['avg_months']}")
 
     c1, c2, c3 = st.columns(3)
     with c1:
