@@ -628,13 +628,17 @@ if dated:
 else:        st.info(config.t(lang, "not_found"))
 
     # Adversarial debate
-    st.markdown(f"### {config.t(lang, 'debate_header')}")
-    for i, item in enumerate(bundle.adversarial_debate):
-        with st.expander(f"{i + 1}. {item.get('issue', 'Issue')}", expanded=(i == 0)):
-            st.markdown(f"**Opposing attack:** {item.get('opposing_attack', '')}")
-            st.markdown(f"**Cross-examination question:** {item.get('cross_exam_question', '')}")
-            st.markdown(f"**Defense rebuttal:** {item.get('defense_rebuttal', '')}")
-
+st.markdown(f"### {config.t(lang, 'debate_header')}")
+adversarial_debate = (
+    getattr(bundle, "adversarial_debate", None)
+    if "bundle" in locals() or "bundle" in globals()
+    else None
+) or []
+for i, item in enumerate(adversarial_debate):
+    with st.expander(f"{i + 1}. {item.get('issue', 'Issue')}", expanded=(i == 0)):
+        st.markdown(f"**Opposing attack:** {item.get('opposing_attack', '')}")
+        st.markdown(f"**Cross-examination question:** {item.get('cross_exam_question', '')}")
+        st.markdown(f"**Defense rebuttal:** {item.get('defense_rebuttal', '')}")
     # Advocate-only drafting block
     st.markdown(f"### {config.t(lang, 'draft_header')}")
     if ctx.is_advocate:
