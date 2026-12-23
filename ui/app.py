@@ -606,26 +606,26 @@ dated = [
     for p in (precedent_timeline or [])
     if p.get("date_filed") and p.get("date_decided")
 ]
-if dated:        fig_tl = go.Figure()
-            outcome_colors = {"Won": "#0B6E4F", "Lost/Dismissed": "#DC2626", "Undetermined": "#64748B"}
-            for p in dated:
-                col = outcome_colors.get(p.get("outcome", "Undetermined"), "#64748B")
-                fig_tl.add_trace(
-                    go.Scatter(
-                        x=[p["date_filed"], p["date_decided"]],
-                        y=[p["citation"], p["citation"]],
-                        mode="lines+markers",
-                        name=p.get("outcome", ""),
-                        line=dict(color=col, width=6),
-                        marker=dict(color=col, size=8),
-                        showlegend=False,
-                    )
-                )
-            fig_tl.update_yaxes(autorange="reversed")
-            fig_tl.update_layout(height=320, margin=dict(l=10, r=10, t=20, b=10))
-            st.plotly_chart(fig_tl, width="stretch", key="precedent_timeline_chart")
-    else:
-        st.info(config.t(lang, "not_found"))
+if dated:
+    fig_tl = go.Figure()
+    outcome_colors = {"Won": "#0B6E4F", "Lost/Dismissed": "#DC2626", "Undetermined": "#64748B"}
+    for p in dated:
+        col = outcome_colors.get(p.get("outcome", "Undetermined"), "#64748B")
+        fig_tl.add_trace(
+            go.Scatter(
+                x=[p["date_filed"], p["date_decided"]],
+                y=[p["citation"], p["citation"]],
+                mode="lines+markers",
+                name=p.get("outcome", ""),
+                line=dict(color=col, width=6),
+                marker=dict(color=col, size=8),
+                showlegend=False,
+            )
+        )
+    fig_tl.update_yaxes(autorange="reversed")
+    fig_tl.update_layout(height=320, margin=dict(l=10, r=10, t=20, b=10))
+    st.plotly_chart(fig_tl, width="stretch", key="precedent_timeline_chart")
+else:        st.info(config.t(lang, "not_found"))
 
     # Adversarial debate
     st.markdown(f"### {config.t(lang, 'debate_header')}")
