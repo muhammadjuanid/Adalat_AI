@@ -177,7 +177,14 @@ def _render_table(rows: list[dict]) -> None:
     if not rows:
         return
     try:
-        st.dataframe(rows, width="stretch", hide_index=True)
+        st.dataframe(
+            rows,
+            width="stretch",
+            hide_index=True,
+            column_config={
+                "outcome": st.column_config.TextColumn("outcome", width="medium"),
+            },
+        )
     except Exception:
         headers = list(rows[0].keys())
         lines = [
